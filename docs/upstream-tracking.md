@@ -5,7 +5,7 @@
 > - Windows 维护基准：`Compositor for Windows`
 > - 原始基准提交：`a19db9011282399785dc18efcfded904627bdcc2` (Mac v1.0.4)
 > - 当前对齐目标：`75147a2` (Mac v1.4.8)
-> - 最近一次审计与同步时间：`2026-10-10 03:34:48 UTC`
+> - 最近一次审计与同步时间：`2026-12-14 16:43:37 UTC`
 
 ---
 
@@ -13,8 +13,8 @@
 
 | 维度 | 当前记录状态 |
 | :--- | :--- |
-| **官方最新 HEAD** | `75147a27d90c681215151a6301373dd2b07b7aa2` |
-| **基准与最新提交差异** | 共包含 381 次上游提交 |
+| **官方最新 HEAD** | `4ffa04028b776874ca5fbce546d8237c5c20fad0` |
+| **基准与最新提交差异** | 共包含 793 次上游提交 |
 | **Windows 移植对齐层级** | 核心可观察特性已对齐至 Mac v1.4.8 |
 | **底层 C 算法同步状态** | `AdjustPixels.c`, `BrushPixels.c`, `ContentFill.c`, `HealPixels.c`, `LensPixels.c`, `LevelsPixels.c`, `NoisePixels.c`, `WandPixels.c` 均保持最新同步 |
 | **下一次同步评估计划** | 持续通过 GitHub Actions 定时追踪官方新 Tag |
@@ -37,25 +37,25 @@
 ## 3. 最近上游提交清单 (最新 20 条记录)
 
 ```text
-75147a2 Camera Raw: adaptive Contrast, Highlights and Shadows; Dehaze, Texture, Clarity and Sharpening nearer Photoshop
-57ab3bb Camera Raw's Light and Color sliders match Photoshop's Camera Raw Filter
-e03923f Command or Control with a middle drag zooms, as in Blender
-22c7b8d Publish update feed for Compositor 1.4.8
-24ef288 Version 1.4.8
-3e09948 Navigator as a minimap in the canvas's corner from 300% zoom
-3c6cf5e Merge #199: Navigator
-e1a5210 README lists Dither and Scanlines among the filters
-cdde327 Scanlines show on solid colors: Black Level, glow that eases off near white, no glow by default
-1187736 Scanlines: smoothed displacement with lines hiding those behind, ±100 px, and Dots by tone
-06c3a22 Filter › Scanlines: its own filter, with Displace, Threshold, Thickness and Color Split
-b1db93d Export As previews transparency on the canvas's checkerboard
-450af5f File › Export As…: PNG, JPEG or PDF, sized and previewed
-aac6e02 Merge #208: export a PDF
-b5f9b80 Slider snap test draws its slider before pressing it (#210)
-06313a9 Layers panel doesn't flash gray for a click, a stroke or a moment's work
-b4e147b Layers panel reveal: no separate test file
-41bd281 Merge #235: reveal canvas-selected layers in the Layers panel
-cea9083 README: translations are on hold
-4e035bf Don't Save matches Cancel, leaving Save the one colored button
-... 及其余 361 条提交记录
+4ffa040 Publish update feed for Compositor 1.9.3
+f61d552 Compositor 1.9.3
+d98a747 Hue/Saturation's panel has its own undo, as a filter's does: ⌘Z and ⇧⌘Z step its settings, a drag at a time, apart from the document's history; picking which colors to edit isn't a step. A preview still rendering when the settings go back to no change no longer covers the layer again, and a slider shows its own arrow rather than a cursor left behind by a label
+d220042 A filter's panel has its own undo: ⌘Z and ⇧⌘Z step its settings back and on again, a drag or a typed value at a time, apart from the document's history (#357)
+962d78f Placing Volumetric Light's light, RGB Split's center or Progressive Blur's line on the canvas shows a crosshair, rather than the tool's cursor or brush outline (#358)
+f14d7b7 A Shift brush stroke ends on its line: letting go of the mouse off the line no longer paints a stray segment out to the pointer (#360)
+675efd1 Up and Down step a filter's fields by 1, Shift by 10, as the other panels do, rather than by their last shown digit. Narrow ranges such as Gamma and Offset still step finer
+76dca78 Up and Down step the value in every numeric panel field, Shift by ten: Hue/Saturation, Levels, Color Range, Camera Raw, Canvas Size, Image Size, Export As, Grid Settings and Expand/Contract now do as the tool and filter fields already did
+ceca442 Publish update feed for Compositor 1.9.2
+e95f433 Compositor 1.9.2
+7a14da4 Letting go of a big Smudge or Liquify stroke is several times quicker: its result is copied into the layer over the area it reached, rather than the stroke replayed with a solid tip, and only that area is read back from the GPU. 16-bit layers keep their precision
+93a96fa Liquify steps three times as often, so a big brush follows the pointer rather than moving the pixels in jumps
+89c3a26 A layer effect's panel is one undo step: its changes show as they're made and OK records them together, so undo no longer steps a dragged stroke back a pixel at a time. Cancel records nothing
+5e5e877 No flash on OK for a filter on a layer with effects: the effects made from its preview stay where they were drawn until those of the applied pixels are ready
+5573817 Hue/Saturation, Levels and filters preview on a layer with effects: the effects are made from the preview, scaled with it, instead of covering it with the layer as it was until OK
+bf3ff57 The close prompt names an opened image as its tab does: Save changes to Beach Day, not Untitled
+5700dcf Publish update feed for Compositor 1.9.1
+b4daa41 Compositor 1.9.1
+6862bfa Read the pen pressure tests' pixels without AppKit (#333)
+0a087ff Layer effects follow a slider while it is dragged. A preview already rendering finishes and is shown instead of being thrown away for the next change, and the next starts without waiting, so the canvas no longer sat still until the slider stopped
+... 及其余 773 条提交记录
 ```
